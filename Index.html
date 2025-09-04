@@ -1,20 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Todo List</title>
-</head>
-<body bgcolor="gray">
-    <!-- javascript External -->
-     <script src="js/script.js"></script>
 
+    <!-- Tailwind -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body style="place-items: center; height: 100vh; class=grid bg-gray-100 p-4; align-content: center;" >
+    
+
+    <!-- Header Section -->
     <header>
-        <h1 style="color: whitesmoke;">Todo List</h1>
-        
+        <h1 class="text-5xl font-bold; py-6">My Todo List</h1>
     </header>
-    <main></main>
-    <footer></footer>
+
+    <!-- Main Section -->
+    <main style="width: auto;" class="border : rounded-lg p-4 bg-white w-full max-w-md;">
+
+        <!-- Todo Input Section -->
+        <section id="todo-input-section" class="py-[16px]">
+            <form>
+                <input type="text" class="border-b p-2" id="todo-input" placeholder="Add a new task...">
+                <input type="date" class="border-b p-2" id="todo-date-input" placeholder="Select due date...">
+                <button type="button" id="add-todo-button" onclick="validateInput();"
+                    class="bg-blue-500 text-white px-4 py-2">Add</button>
+            </form>
+        </section>
+
+        <!-- Action Buttons Section -->
+        <section class="flex justify-between">
+            <button class="bg-gray-500 text-white px-4 py-2" onclick="filterTodo();">
+                Filter Tasks
+            </button>
+
+            <button class="bg-red-500 text-white px-4 py-2" onclick="deleteAllTodo();">
+                Delete All Tasks
+            </button>
+        </section>
+
+        <!-- Todo List Section -->
+        <section class="py-[16px]">
+            <h2 class="text-xl font-bold text-center border-b ">List of Todo</h2>
+
+            <ul id="todo-list" class="text-center">
+                <p>No tasks added yet.</p>
+            </ul>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="text-center py-4">
+        <p>2025 Firdaus's Todo List</p>
+    </footer>
+
+    <!-- Javascript External -->
+    <script src="js/script.js"></script>
 </body>
+
 </html>
