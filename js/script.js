@@ -1,4 +1,3 @@
-
 /// Variables to store todo items
 let todoList = [];
 
