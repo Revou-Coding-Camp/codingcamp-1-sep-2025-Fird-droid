@@ -36,10 +36,14 @@ function deleteAllTodo() {
     renderTodoList();
 }
 
-function filterTodo() {
-    // Code to filter todo items based on criteria (sort by due date)
-    todoList.sort((a, b) => new Date(a.dueDate) - new Date(b.dueDate));
-
+// Fungsi filterTodo menerima parameter 'type' untuk menentukan jenis sort
+function filterTodo(type) {
+    // Sort by due date or by name
+    if (type === 'date') {
+        todoList.sort((a, b) => new Date(a.dueDate) - new Date(b.dueDate));
+    } else if (type === 'name') {
+        todoList.sort((a, b) => a.task.localeCompare(b.task));
+    }
     /// Re-render the todo list
     renderTodoList();
 }

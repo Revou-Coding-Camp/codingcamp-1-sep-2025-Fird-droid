@@ -38,9 +38,16 @@
 
         <!-- Action Buttons Section -->
         <section class="flex justify-between">
-            <button class="bg-gray-500 text-white px-4 py-2" onclick="filterTodo();">
-                Filter Tasks
-            </button>
+            <!-- Dropdown Filter Button -->
+            <div class="dropdown" style="position: relative;">
+                <button class="bg-gray-500 text-white px-4 py-2 dropbtn" onclick="toggleDropdown();">
+                    Filter Tasks
+                </button>
+                <div id="filterDropdown" class="dropdown-content" style="display:none; position:absolute; min-width:160px; background-color:#f1f1f1; box-shadow:0px 8px 16px 0px rgba(0,0,0,0.2); z-index:1;">
+                    <a href="#" onclick="filterTodo('date'); toggleDropdown(); return false;">Sort by Date</a><br>
+                    <a href="#" onclick="filterTodo('name'); toggleDropdown(); return false;">Sort by Name</a>
+                </div>
+            </div>
 
             <button class="bg-red-500 text-white px-4 py-2" onclick="deleteAllTodo();">
                 Delete All Tasks
@@ -64,6 +71,22 @@
 
     <!-- Javascript External -->
     <script src="js/script.js"></script>
+    <script>
+        // Dropdown toggle function
+        function toggleDropdown() {
+            document.getElementById("filterDropdown").style.display =
+                document.getElementById("filterDropdown").style.display === "block" ? "none" : "block";
+        }
+        // Close dropdown if clicked outside
+        window.onclick = function(event) {
+            if (!event.target.matches('.dropbtn')) {
+                var dropdown = document.getElementById("filterDropdown");
+                if (dropdown && dropdown.style.display === "block") {
+                    dropdown.style.display = "none";
+                }
+            }
+        }
+    </script>
 </body>
 
 </html>
